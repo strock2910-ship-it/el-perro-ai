@@ -1526,58 +1526,90 @@ function validarDatosPromocionAdmin(datos) {
   return "";
 }
 
-document.getElementById("formPromocionAdmin").addEventListener("submit",async function(event) {
+
+document.getElementById("formPromocionAdmin").addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  if(promoAdminOcupado)return;
+  if(promoAdminOcupado) return;
 
   if(!adminToken) {
-    mostrarMensajePromocionAdmin("La sesión administrativa expiró. Inicia sesión nuevamente.","error");
+    mostrarMensajePromocionAdmin(
+      "La sesión administrativa expiró. Inicia sesión nuevamente.",
+      "error"
+    );
     return;
   }
 
-  const datos=obtenerDatosFormularioPromocionAdmin();
-  const error=validarDatosPromocionAdmin(datos);
+  const datos = obtenerDatosFormularioPromocionAdmin();
+  const error = validarDatosPromocionAdmin(datos);
 
   if(error) {
-    mostrarMensajePromocionAdmin(error,"error");
+    mostrarMensajePromocionAdmin(error, "error");
     return;
   }
-  
-if(promoAdminIdEdicion===null) {
-  datos.estado="Inactiva";
-  document.getElementById("promoEstado").value="Inactiva";
-}
-  const esEdicion=promoAdminIdEdicion!==null;
-  const boton=document.getElementById("promoBtnGuardar");
 
-  promoAdminOcupado=true;
-  boton.disabled=true;
-  boton.textContent="Guardando...";
+  if(promoAdminIdEdicion === null) {
+    datos.estado = "Inactiva";
+    document.getElementById("promoEstado").value = "Inactiva";
+  }
+
+  const esEdicion = promoAdminIdEdicion !== null;
+  const boton = document.getElementById("promoBtnGuardar");
+
+  promoAdminOcupado = true;
+  boton.disabled = true;
+  boton.textContent = "Guardando...";
+
+  let mensajeExito = null;
+  let mensajeError = null;
 
   try {
-    const tipo=esEdicion
-      ?"EL_PERRO_ADMIN_PROMOCION_EDITAR"
-      :"EL_PERRO_ADMIN_PROMOCION_CREAR";
+    const tipo = esEdicion
+      ? "EL_PERRO_ADMIN_PROMOCION_EDITAR"
+      : "EL_PERRO_ADMIN_PROMOCION_CREAR";
 
-    const payload=esEdicion
-      ?{token:adminToken,id:promoAdminIdEdicion,datos:datos}
-      :{token:adminToken,datos:datos};
+    const payload = esEdicion
+      ? {token:adminToken, id:promoAdminIdEdicion, datos:datos}
+      : {token:adminToken, datos:datos};
 
-    const resultado=await enviarMensajeAdmin(tipo,payload);
+    const resultado = await enviarMensajeAdmin(tipo, payload);
 
     if(!resultado.correcto) {
-      throw new Error(resultado.error||resultado.mensaje||"No se pudo guardar la promoción.");
+      throw new Error(
+        resultado.error ||
+        resultado.mensaje ||
+        "No se pudo guardar la promoción."
+      );
     }
 
+    mensajeExito = resultado.mensaje ||
+      (esEdicion
+        ? "Promoción actualizada correctamente."
+        : "Promoción creada correctamente.");
+
     limpiarFormularioPromocionAdmin();
-    mostrarMensajePromocionAdmin(
-      resultado.mensaje||(esEdicion?"Promoción actualizada correctamente.":"Promoción creada correctamente."),
-      "exito"
-    );
 
-    await cargarPromocionesAdmin();
+  } catch(error) {
+    mensajeError = error.message ||
+      "Ocurrió un error al guardar la promoción.";
 
+  } finally {
+    promoAdminOcupado = false;
+    boton.disabled = false;
+    boton.textContent = promoAdminIdEdicion !== null
+      ? "Guardar cambios"
+      : "Guardar promoción";
+  }
+
+  if(mensajeError) {
+    mostrarMensajePromocionAdmin(mensajeError, "error");
+    return;
+  }
+
+  mostrarMensajePromocionAdmin(mensajeExito, "exito");
+
+  await cargarPromocionesAdmin();
+});
   } catch(error) {
     mostrarMensajePromocionAdmin(error.message||"Ocurrió un error al guardar la promoción.","error");
   } finally {
