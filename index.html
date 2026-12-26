@@ -2259,6 +2259,413 @@ window.addEventListener("load",function() {
     speechSynthesis.onvoiceschanged=()=>seleccionarVoz();
   }
 });
+/* =====================================================
+   EL PERRO AI - ADMINISTRACIÓN DE PROMOCIONES
+===================================================== */
+
+function mostrarMensajePromocionAdmin(mensaje, tipo) {
+  const elemento = document.getElementById("promoAdminMensaje");
+  if (!elemento) return;
+
+  elemento.textContent = mensaje;
+  elemento.className = "promociones-mensaje visible " +
+    (tipo === "error" ? "error" : "exito");
+}
+
+
+function limpiarMensajePromocionAdmin() {
+  const elemento = document.getElementById("promoAdminMensaje");
+  if (!elemento) return;
+
+  elemento.textContent = "";
+  elemento.className = "promociones-mensaje";
+}
+
+
+function limpiarFormularioPromocionAdmin() {
+  const formulario = document.getElementById("formPromocionAdmin");
+  if (!formulario) return;
+
+  formulario.reset();
+
+  promoAdminIdEdicion = null;
+
+  document.getElementById("promoFormTitulo").textContent =
+    "Nueva promoción";
+
+  document.getElementById("promoBtnGuardar").textContent =
+    "Guardar promoción";
+
+  document.getElementById("promoEstado").value = "Inactiva";
+  document.getElementById("promoEstado").disabled = true;
+
+  limpiarMensajePromocionAdmin();
+}
+
+
+function obtenerDatosFormularioPromocionAdmin() {
+  return {
+    nombre: document.getElementById("promoNombre").value.trim(),
+    descripcion: document.getElementById("promoDescripcion").value.trim(),
+    tipo: document.getElementById("promoTipo").value.trim(),
+    precio: document.getElementById("promoPrecio").value,
+    fechaInicio: document.getElementById("promoFechaInicio").value,
+    fechaFin: document.getElementById("promoFechaFin").value,
+    diasAplicables: document.getElementById("promoDias").value.trim(),
+    horaInicio: document.getElementById("promoHoraInicio").value,
+    horaFin: document.getElementById("promoHoraFin").value,
+    imagenURL: document.getElementById("promoImagen").value.trim(),
+    condiciones: document.getElementById("promoCondiciones").value.trim()
+  };
+}
+
+
+async function cargarPromocionesAdmin() {
+  if (promoAdminOcupado) return;
+
+  const contenedor = document.getElementById("promoAdminTabla");
+  const resumen = document.getElementById("promoAdminResumen");
+
+  contenedor.innerHTML =
+    '<div class="admin-cargando">Consultando promociones...</div>';
+
+  try {
+    const resultado = await enviarMensajeAdmin(
+      "EL_PERRO_ADMIN_PROMOCIONES_LISTAR",
+      {
+        token: adminToken,
+        filtros: {}
+      }
+    );
+
+    if (!resultado || resultado.correcto !== true) {
+      throw new Error(resultado?.mensaje || "No fue posible consultar las promociones.");
+    }
+
+    promocionesAdminDatos = Array.isArray(resultado.promociones)
+      ? resultado.promociones
+      : [];
+
+    resumen.textContent =
+      "Promociones registradas: " + (resultado.total || 0);
+
+    renderizarPromocionesAdmin();
+
+  } catch (error) {
+    contenedor.innerHTML =
+      '<div class="promociones-vacio">No fue posible cargar las promociones.</div>';
+
+    mostrarMensajePromocionAdmin(
+      error.message || "Error al consultar promociones.",
+      "error"
+    );
+  }
+}
+
+
+function renderizarPromocionesAdmin() {
+  const contenedor = document.getElementById("promoAdminTabla");
+
+  if (!promocionesAdminDatos.length) {
+    contenedor.innerHTML =
+      '<div class="promociones-vacio">Todavía no hay promociones registradas.</div>';
+    return;
+  }
+
+  let html = `
+    <div class="promociones-tabla-wrap">
+      <table class="promociones-tabla">
+        <thead>
+          <tr>
+            <th>Promoción</th>
+            <th>Tipo</th>
+            <th>Precio</th>
+            <th>Vigencia</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+  `;
+
+  promocionesAdminDatos.forEach(function(p) {
+    const id = escaparHTML(p.id);
+    const nombre = escaparHTML(p.nombre);
+    const tipo = escaparHTML(p.tipo);
+    const precio = p.precio === "" || p.precio == null
+      ? "Sin precio"
+      : "$" + Number(p.precio).toLocaleString("es-MX");
+
+    const vigencia =
+      escaparHTML(p.fechaInicio) + " al " +
+      escaparHTML(p.fechaFin);
+
+    const estado = escaparHTML(p.estado);
+    const eliminada = p.estado === "Eliminada";
+
+    html += `
+      <tr>
+        <td>
+          <strong>${nombre}</strong>
+          <br>
+          <small>${escaparHTML(p.descripcion)}</small>
+        </td>
+        <td>${tipo}</td>
+        <td>${escaparHTML(precio)}</td>
+        <td>${vigencia}</td>
+        <td>${estado}</td>
+        <td>
+          <div class="promociones-acciones">
+            ${!eliminada ? `
+              <button type="button"
+                data-promo-accion="editar"
+                data-promo-id="${id}">
+                Editar
+              </button>
+
+              <button type="button"
+                data-promo-accion="estado"
+                data-promo-id="${id}"
+                data-promo-estado="${p.estado === "Activa" ? "Inactiva" : "Activa"}">
+                ${p.estado === "Activa" ? "Desactivar" : "Activar"}
+              </button>
+
+              <button type="button"
+                class="boton-cerrar"
+                data-promo-accion="eliminar"
+                data-promo-id="${id}">
+                Eliminar
+              </button>
+            ` : "Sin acciones"}
+          </div>
+        </td>
+      </tr>
+    `;
+  });
+
+  html += `
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  contenedor.innerHTML = html;
+}
+
+
+function editarPromocionAdmin(id) {
+  const p = promocionesAdminDatos.find(function(item) {
+    return String(item.id) === String(id);
+  });
+
+  if (!p) {
+    mostrarMensajePromocionAdmin("No se encontró la promoción.", "error");
+    return;
+  }
+
+  promoAdminIdEdicion = p.id;
+
+  document.getElementById("promoNombre").value = p.nombre || "";
+  document.getElementById("promoDescripcion").value = p.descripcion || "";
+  document.getElementById("promoTipo").value = p.tipo || "";
+  document.getElementById("promoPrecio").value = p.precio ?? "";
+  document.getElementById("promoFechaInicio").value = p.fechaInicio || "";
+  document.getElementById("promoFechaFin").value = p.fechaFin || "";
+  document.getElementById("promoDias").value = p.diasAplicables || "";
+  document.getElementById("promoHoraInicio").value = p.horaInicio || "";
+  document.getElementById("promoHoraFin").value = p.horaFin || "";
+  document.getElementById("promoImagen").value = p.imagenURL || "";
+  document.getElementById("promoCondiciones").value = p.condiciones || "";
+
+  document.getElementById("promoEstado").value = p.estado;
+  document.getElementById("promoEstado").disabled = true;
+
+  document.getElementById("promoFormTitulo").textContent =
+    "Editar promoción";
+
+  document.getElementById("promoBtnGuardar").textContent =
+    "Guardar cambios";
+
+  limpiarMensajePromocionAdmin();
+
+  document.getElementById("formPromocionAdmin").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+
+async function guardarPromocionAdmin(event) {
+  event.preventDefault();
+
+  if (promoAdminOcupado) return;
+
+  const datos = obtenerDatosFormularioPromocionAdmin();
+
+  promoAdminOcupado = true;
+
+  const boton = document.getElementById("promoBtnGuardar");
+  const textoOriginal = boton.textContent;
+
+  boton.disabled = true;
+  boton.textContent = "Guardando...";
+
+  try {
+    const esEdicion = Boolean(promoAdminIdEdicion);
+
+    const resultado = await enviarMensajeAdmin(
+      esEdicion
+        ? "EL_PERRO_ADMIN_PROMOCION_EDITAR"
+        : "EL_PERRO_ADMIN_PROMOCION_CREAR",
+      esEdicion
+        ? {
+            token: adminToken,
+            id: promoAdminIdEdicion,
+            datos: datos
+          }
+        : {
+            token: adminToken,
+            datos: datos
+          }
+    );
+
+    if (!resultado || resultado.correcto !== true) {
+      throw new Error(resultado?.mensaje || "No fue posible guardar la promoción.");
+    }
+
+    mostrarMensajePromocionAdmin(
+      resultado.mensaje ||
+        (esEdicion ? "Promoción actualizada." : "Promoción creada."),
+      "exito"
+    );
+
+    limpiarFormularioPromocionAdmin();
+
+    await cargarPromocionesAdmin();
+
+  } catch (error) {
+    mostrarMensajePromocionAdmin(
+      error.message || "Ocurrió un error al guardar.",
+      "error"
+    );
+  } finally {
+    promoAdminOcupado = false;
+    boton.disabled = false;
+    boton.textContent = textoOriginal;
+  }
+}
+
+
+async function cambiarEstadoPromocionAdmin(id, nuevoEstado) {
+  if (promoAdminOcupado) return;
+
+  promoAdminOcupado = true;
+
+  try {
+    const resultado = await enviarMensajeAdmin(
+      "EL_PERRO_ADMIN_PROMOCION_ESTADO",
+      {
+        token: adminToken,
+        id: id,
+        nuevoEstado: nuevoEstado
+      }
+    );
+
+    if (!resultado || resultado.correcto !== true) {
+      throw new Error(resultado?.mensaje || "No fue posible cambiar el estado.");
+    }
+
+    mostrarMensajePromocionAdmin(resultado.mensaje, "exito");
+
+    await cargarPromocionesAdmin();
+
+  } catch (error) {
+    mostrarMensajePromocionAdmin(
+      error.message || "Error al cambiar el estado.",
+      "error"
+    );
+  } finally {
+    promoAdminOcupado = false;
+  }
+}
+
+
+async function eliminarPromocionAdmin(id) {
+  if (promoAdminOcupado) return;
+
+  const confirmar = confirm(
+    "¿Deseas eliminar esta promoción? El registro se conservará en el sistema, pero ya no estará disponible en el catálogo."
+  );
+
+  if (!confirmar) return;
+
+  promoAdminOcupado = true;
+
+  try {
+    const resultado = await enviarMensajeAdmin(
+      "EL_PERRO_ADMIN_PROMOCION_ELIMINAR",
+      {
+        token: adminToken,
+        id: id
+      }
+    );
+
+    if (!resultado || resultado.correcto !== true) {
+      throw new Error(resultado?.mensaje || "No fue posible eliminar la promoción.");
+    }
+
+    mostrarMensajePromocionAdmin(resultado.mensaje, "exito");
+
+    if (String(promoAdminIdEdicion) === String(id)) {
+      limpiarFormularioPromocionAdmin();
+    }
+
+    await cargarPromocionesAdmin();
+
+  } catch (error) {
+    mostrarMensajePromocionAdmin(
+      error.message || "Error al eliminar la promoción.",
+      "error"
+    );
+  } finally {
+    promoAdminOcupado = false;
+  }
+}
+
+
+/* EVENTOS DEL FORMULARIO Y TABLA */
+
+document.getElementById("formPromocionAdmin")
+  .addEventListener("submit", guardarPromocionAdmin);
+
+
+document.getElementById("promoAdminTabla")
+  .addEventListener("click", function(event) {
+    const boton = event.target.closest("button[data-promo-accion]");
+    if (!boton) return;
+
+    const accion = boton.dataset.promoAccion;
+    const id = boton.dataset.promoId;
+
+    if (accion === "editar") {
+      editarPromocionAdmin(id);
+    }
+
+    if (accion === "estado") {
+      cambiarEstadoPromocionAdmin(
+        id,
+        boton.dataset.promoEstado
+      );
+    }
+
+    if (accion === "eliminar") {
+      eliminarPromocionAdmin(id);
+    }
+  });
+
+
+limpiarFormularioPromocionAdmin();
+  
 </script>
 </body>
 </html>
