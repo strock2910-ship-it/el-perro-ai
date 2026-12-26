@@ -162,107 +162,6 @@ footer{text-align:center;color:#777;font-size:12px;padding:12px;letter-spacing:.
 .reportes-seccion{padding:16px;background:#202020;border:1px solid #414141;border-radius:12px}
 .reportes-seccion h4{margin:0 0 12px;color:var(--claro)}
 .reportes-nota{padding:12px;color:#aaa;background:#191919;border-left:3px solid var(--naranja);font-size:12px;line-height:1.6}
-  
-/* PROMOCIONES ADMIN */
-.promociones-admin{
-  display:flex;
-  flex-direction:column;
-  gap:15px;
-  margin-top:15px;
-}
-.promociones-form{
-  padding:17px;
-  background:#202020;
-  border:1px solid #414141;
-  border-radius:12px;
-}
-.promociones-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-.promociones-form label{
-  display:block;
-  color:var(--claro);
-  font-size:12px;
-  font-weight:bold;
-  margin-bottom:6px;
-}
-.promociones-form input,
-.promociones-form select,
-.promociones-form textarea{
-  margin-top:6px;
-}
-.promociones-campo-completo{
-  grid-column:1/-1;
-}
-.promociones-botones{
-  display:flex;
-  gap:10px;
-  margin-top:14px;
-}
-.promociones-botones button{flex:1}
-.promociones-tabla-wrap{
-  width:100%;
-  overflow-x:auto;
-  border:1px solid #393939;
-  border-radius:10px;
-}
-.promociones-tabla{
-  width:100%;
-  min-width:850px;
-  border-collapse:collapse;
-  font-size:12px;
-}
-.promociones-tabla th{
-  background:#292016;
-  color:var(--claro);
-  text-align:left;
-  padding:12px;
-}
-.promociones-tabla td{
-  padding:11px;
-  border-top:1px solid #333;
-  color:#ddd;
-}
-.promociones-acciones{
-  display:flex;
-  gap:5px;
-  flex-wrap:wrap;
-}
-.promociones-acciones button{
-  padding:7px 9px;
-  font-size:11px;
-}
-.promociones-mensaje{
-  display:none;
-  padding:12px;
-  border-radius:9px;
-  font-size:12px;
-  line-height:1.5;
-}
-.promociones-mensaje.visible{display:block}
-.promociones-mensaje.error{
-  background:#401d1d;
-  color:#ffbaba;
-  border:1px solid #a33;
-}
-.promociones-mensaje.exito{
-  background:#173522;
-  color:#a8f0bd;
-  border:1px solid #32854b;
-}
-.promociones-vacio{
-  padding:22px;
-  text-align:center;
-  color:#aaa;
-  font-size:13px;
-}
-@media(max-width:600px){
-  .promociones-grid{grid-template-columns:1fr}
-  .promociones-botones{flex-direction:column}
-}
-
 @media(max-width:850px){
  .app{padding:17px}.workspace{grid-template-columns:1fr}
  .avatar-container{min-height:330px;height:330px}.conversacion-panel{min-height:460px}
@@ -601,117 +500,6 @@ footer{text-align:center;color:#777;font-size:12px;padding:12px;letter-spacing:.
           </div>
         </div>
       </div>
-      
-<div id="adminPromocionesContenido" style="display:none">
-  <div class="promociones-admin">
-
-    <div class="modulo-cabecera">
-      <span class="reservas-resumen" id="promoAdminResumen">
-        Promociones: sin consultar
-      </span>
-      <button type="button" onclick="cargarPromocionesAdmin()">
-        🔄 Actualizar
-      </button>
-    </div>
-
-    <div id="promoAdminMensaje" class="promociones-mensaje"></div>
-
-    <div class="promociones-form">
-      <h4 id="promoFormTitulo" style="color:var(--claro);margin:0 0 15px">
-        Nueva promoción
-      </h4>
-
-      <form id="formPromocionAdmin">
-        <div class="promociones-grid">
-
-          <div>
-            <label for="promoNombre">Nombre de la promoción</label>
-            <input id="promoNombre" maxlength="100" required>
-          </div>
-
-          <div>
-            <label for="promoTipo">Tipo de promoción</label>
-            <input id="promoTipo" maxlength="50" placeholder="Ej. Paquete, descuento, buffet" required>
-          </div>
-
-          <div class="promociones-campo-completo">
-            <label for="promoDescripcion">Descripción</label>
-            <textarea id="promoDescripcion" maxlength="500" required></textarea>
-          </div>
-
-          <div>
-            <label for="promoPrecio">Precio</label>
-            <input id="promoPrecio" type="number" min="0" step="0.01">
-          </div>
-
-          <div>
-            <label for="promoEstado">Estado</label>
-            <select id="promoEstado">
-              <option value="Inactiva">Inactiva</option>
-              <option value="Activa">Activa</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="promoFechaInicio">Fecha de inicio</label>
-            <input id="promoFechaInicio" type="date" required>
-          </div>
-
-          <div>
-            <label for="promoFechaFin">Fecha de finalización</label>
-            <input id="promoFechaFin" type="date" required>
-          </div>
-
-          <div>
-            <label for="promoHoraInicio">Hora de inicio</label>
-            <input id="promoHoraInicio" type="time">
-          </div>
-
-          <div>
-            <label for="promoHoraFin">Hora de finalización</label>
-            <input id="promoHoraFin" type="time">
-          </div>
-
-          <div class="promociones-campo-completo">
-            <label for="promoDias">Días aplicables</label>
-            <input id="promoDias" maxlength="100" placeholder="Ej. Jueves, viernes, sábado y domingo">
-          </div>
-
-          <div class="promociones-campo-completo">
-            <label for="promoImagen">URL de imagen</label>
-            <input id="promoImagen" type="url" placeholder="https://...">
-          </div>
-
-          <div class="promociones-campo-completo">
-            <label for="promoCondiciones">Condiciones de la promoción</label>
-            <textarea id="promoCondiciones" maxlength="500"></textarea>
-          </div>
-
-        </div>
-
-        <div class="promociones-botones">
-          <button id="promoBtnGuardar" type="submit">
-            Guardar promoción
-          </button>
-          <button type="button" class="boton-cerrar" onclick="limpiarFormularioPromocionAdmin()">
-            Limpiar formulario
-          </button>
-        </div>
-      </form>
-    </div>
-
-    <div>
-      <h4 style="color:var(--claro)">Promociones registradas</h4>
-      <div id="promoAdminTabla">
-        <div class="admin-cargando">
-          Pulsa Actualizar para consultar las promociones.
-        </div>
-      </div>
-    </div>
-
-  </div>
-</div>
-
 
       <div id="adminReporteContenido" style="display:none"></div>
     </div>
@@ -1296,24 +1084,27 @@ function enviarMensajeAdmin(tipo,datos) {
   });
 }
 
-
 window.addEventListener("message",function(event) {
   if(!origenAdminPermitido(event.origin))return;
-
   const mensaje=event.data;
   if(!mensaje||typeof mensaje!=="object")return;
 
+  if(mensaje.tipo==="EL_PERRO_ADMIN_BRIDGE_READY") {
+    const iframe=document.getElementById("adminBridge");
+    if(mensaje.tipo==="EL_PERRO_ADMIN_BRIDGE_READY") {
   const iframe=document.getElementById("adminBridge");
 
-  if(mensaje.tipo==="EL_PERRO_ADMIN_BRIDGE_READY") {
-    if(event.source!==iframe.contentWindow)return;
+  adminBridgeVentana=event.source;
+  adminBridgeListo=true;
 
+  document.getElementById("adminEstado").textContent="Sistema administrativo conectado.";
+
+  console.log("ADMIN: puente conectado.");
+  return;
+}
     adminBridgeVentana=event.source;
     adminBridgeListo=true;
-
-    document.getElementById("adminEstado").textContent=
-      "Sistema administrativo conectado.";
-
+    document.getElementById("adminEstado").textContent="Sistema administrativo conectado.";
     console.log("ADMIN: puente conectado.");
     return;
   }
@@ -1447,349 +1238,6 @@ function mostrarPanelAdministrativo() {
   document.getElementById("adminEstado").textContent="Sesión iniciada: "+nombre;
   volverInicioAdmin();
 }
-  /****************************************************
- * MÓDULO DE PROMOCIONES
- ****************************************************/
-let promoAdminIdEdicion = null;
-let promoAdminOcupado = false;
-let promocionesAdminDatos = [];
-
-function mostrarMensajePromocionAdmin(texto,tipo) {
-  const elemento=document.getElementById("promoAdminMensaje");
-  elemento.textContent=texto;
-  elemento.className="promociones-mensaje visible "+tipo;
-}
-
-function limpiarMensajePromocionAdmin() {
-  const elemento=document.getElementById("promoAdminMensaje");
-  elemento.textContent="";
-  elemento.className="promociones-mensaje";
-}
-
-function limpiarFormularioPromocionAdmin() {
-  document.getElementById("formPromocionAdmin").reset();
-  promoAdminIdEdicion=null;
-
-  document.getElementById("promoFormTitulo").textContent="Nueva promoción";
-  document.getElementById("promoBtnGuardar").textContent="Guardar promoción";
-  document.getElementById("promoEstado").value="Inactiva";
-
-  limpiarMensajePromocionAdmin();
-}
-
-function obtenerDatosFormularioPromocionAdmin() {
-  return {
-    nombre:document.getElementById("promoNombre").value.trim(),
-    descripcion:document.getElementById("promoDescripcion").value.trim(),
-    tipo:document.getElementById("promoTipo").value.trim(),
-    precio:document.getElementById("promoPrecio").value,
-    fechaInicio:document.getElementById("promoFechaInicio").value,
-    fechaFin:document.getElementById("promoFechaFin").value,
-    diasAplicables:document.getElementById("promoDias").value.trim(),
-    horaInicio:document.getElementById("promoHoraInicio").value,
-    horaFin:document.getElementById("promoHoraFin").value,
-    estado:document.getElementById("promoEstado").value,
-    imagenURL:document.getElementById("promoImagen").value.trim(),
-    condiciones:document.getElementById("promoCondiciones").value.trim()
-  };
-}
-
-function validarDatosPromocionAdmin(datos) {
-  if(!datos.nombre)return "Escribe el nombre de la promoción.";
-  if(datos.nombre.length>100)return "El nombre no puede superar 100 caracteres.";
-
-  if(!datos.tipo)return "Escribe el tipo de promoción.";
-  if(datos.tipo.length>50)return "El tipo no puede superar 50 caracteres.";
-
-  if(!datos.descripcion)return "Escribe una descripción.";
-  if(datos.descripcion.length>500)return "La descripción no puede superar 500 caracteres.";
-
-  if(!datos.fechaInicio||!datos.fechaFin)return "Selecciona las fechas de inicio y finalización.";
-  if(datos.fechaFin<datos.fechaInicio)return "La fecha de finalización no puede ser anterior a la fecha de inicio.";
-
-  if(datos.precio!==""&&(!Number.isFinite(Number(datos.precio))||Number(datos.precio)<0)) {
-    return "Escribe un precio válido.";
-  }
-
-  if(datos.imagenURL) {
-    try {
-      const url=new URL(datos.imagenURL);
-      if(url.protocol!=="https:")return "La imagen debe utilizar una dirección HTTPS.";
-    } catch(error) {
-      return "La URL de la imagen no es válida.";
-    }
-  }
-
-  if(datos.diasAplicables.length>100)return "Los días aplicables no pueden superar 100 caracteres.";
-  if(datos.condiciones.length>500)return "Las condiciones no pueden superar 500 caracteres.";
-
-  return "";
-}
-
-document.getElementById("formPromocionAdmin").addEventListener("submit",async function(event) {
-  event.preventDefault();
-
-  if(promoAdminOcupado)return;
-
-  if(!adminToken) {
-    mostrarMensajePromocionAdmin("La sesión administrativa expiró. Inicia sesión nuevamente.","error");
-    return;
-  }
-
-  const datos=obtenerDatosFormularioPromocionAdmin();
-  const error=validarDatosPromocionAdmin(datos);
-
-  if(error) {
-    mostrarMensajePromocionAdmin(error,"error");
-    return;
-  }
-  
-if(promoAdminIdEdicion===null) {
-  datos.estado="Inactiva";
-  document.getElementById("promoEstado").value="Inactiva";
-}
-  const esEdicion=promoAdminIdEdicion!==null;
-  const boton=document.getElementById("promoBtnGuardar");
-
-  promoAdminOcupado=true;
-  boton.disabled=true;
-  boton.textContent="Guardando...";
-
-  try {
-    const tipo=esEdicion
-      ?"EL_PERRO_ADMIN_PROMOCION_EDITAR"
-      :"EL_PERRO_ADMIN_PROMOCION_CREAR";
-
-    const payload=esEdicion
-      ?{token:adminToken,id:promoAdminIdEdicion,datos:datos}
-      :{token:adminToken,datos:datos};
-
-    const resultado=await enviarMensajeAdmin(tipo,payload);
-
-    if(!resultado.correcto) {
-      throw new Error(resultado.error||resultado.mensaje||"No se pudo guardar la promoción.");
-    }
-
-    limpiarFormularioPromocionAdmin();
-    mostrarMensajePromocionAdmin(
-      resultado.mensaje||(esEdicion?"Promoción actualizada correctamente.":"Promoción creada correctamente."),
-      "exito"
-    );
-
-    await cargarPromocionesAdmin();
-
-  } catch(error) {
-    mostrarMensajePromocionAdmin(error.message||"Ocurrió un error al guardar la promoción.","error");
-  } finally {
-    promoAdminOcupado=false;
-    boton.disabled=false;
-    boton.textContent=promoAdminIdEdicion!==null?"Guardar cambios":"Guardar promoción";
-  }
-});
-
-async function cargarPromocionesAdmin() {
-  if(!adminToken) {
-    mostrarMensajePromocionAdmin("No hay una sesión activa. Inicia sesión nuevamente.","error");
-    return;
-  }
-
-   const contenedor=document.getElementById("promoAdminTabla");
-  contenedor.innerHTML='<div class="admin-cargando">Consultando promociones en Google Sheets...</div>';
-  document.getElementById("promoAdminResumen").textContent="Consultando...";
-
-  try {
-    const resultado=await enviarMensajeAdmin("EL_PERRO_ADMIN_PROMOCIONES_LISTAR",{
-      token:adminToken,
-      filtros:{}
-    });
-
-    if(!resultado.correcto) {
-      throw new Error(resultado.error||resultado.mensaje||"No se pudieron consultar las promociones.");
-    }
-
-    promocionesAdminDatos=Array.isArray(resultado.promociones)?resultado.promociones:[];
-
-    document.getElementById("promoAdminResumen").textContent=
-      "Promociones registradas: "+
-      (resultado.total!==undefined?resultado.total:promocionesAdminDatos.length);
-
-    pintarTablaPromocionesAdmin(promocionesAdminDatos);
-
-  } catch(error) {
-    contenedor.innerHTML='<div class="promociones-vacio">No se pudieron cargar las promociones.</div>';
-    document.getElementById("promoAdminResumen").textContent="Error al consultar";
-    mostrarMensajePromocionAdmin(error.message||"Error de consulta.","error");
-  }
-}
-
-function editarPromocionAdmin(id) {
-  const promocion=promocionesAdminDatos.find(p=>String(p.id)===String(id));
-
-  if(!promocion) {
-    mostrarMensajePromocionAdmin("No se encontró la promoción seleccionada.","error");
-    return;
-  }
-
-  promoAdminIdEdicion=promocion.id;
-
-  document.getElementById("promoNombre").value=promocion.nombre||"";
-  document.getElementById("promoTipo").value=promocion.tipo||"";
-  document.getElementById("promoDescripcion").value=promocion.descripcion||"";
-  document.getElementById("promoPrecio").value=promocion.precio??"";
-  document.getElementById("promoEstado").value=promocion.estado||"Inactiva";
-  document.getElementById("promoFechaInicio").value=promocion.fechaInicio||"";
-  document.getElementById("promoFechaFin").value=promocion.fechaFin||"";
-  document.getElementById("promoHoraInicio").value=normalizarHoraAdmin(promocion.horaInicio);
-  document.getElementById("promoHoraFin").value=normalizarHoraAdmin(promocion.horaFin);
-  document.getElementById("promoDias").value=promocion.diasAplicables||"";
-  document.getElementById("promoImagen").value=promocion.imagenURL||"";
-  document.getElementById("promoCondiciones").value=promocion.condiciones||"";
-
-  document.getElementById("promoFormTitulo").textContent="Editar promoción";
-  document.getElementById("promoBtnGuardar").textContent="Guardar cambios";
-
-  limpiarMensajePromocionAdmin();
-  document.getElementById("formPromocionAdmin").scrollIntoView({behavior:"smooth",block:"start"});
-}
-
-function pintarTablaPromocionesAdmin(lista) {
-  const contenedor=document.getElementById("promoAdminTabla");
-
-  if(!lista.length) {
-    contenedor.innerHTML='<div class="promociones-vacio">Todavía no hay promociones registradas.</div>';
-    return;
-  }
-
-  let html=`
-    <div class="promociones-tabla-wrap">
-      <table class="promociones-tabla">
-        <thead>
-          <tr>
-            <th>Promoción</th>
-            <th>Tipo</th>
-            <th>Precio</th>
-            <th>Vigencia</th>
-            <th>Estado</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>`;
-
-  lista.forEach(promocion=>{
-    const estado=String(promocion.estado||"Inactiva");
-    const activa=estado.toLowerCase()==="activa";
-
-    html+=`
-      <tr>
-        <td>
-          <strong>${escaparHTML(promocion.nombre)}</strong><br>
-          <small>${escaparHTML(promocion.descripcion)}</small>
-        </td>
-        <td>${escaparHTML(promocion.tipo)}</td>
-        <td>${promocion.precio!==""&&promocion.precio!==null&&promocion.precio!==undefined
-          ?"$"+escaparHTML(promocion.precio)
-          :"—"}</td>
-        <td>${escaparHTML(promocion.fechaInicio)}<br>${escaparHTML(promocion.fechaFin)}</td>
-        <td><span class="estado-reserva ${activa?"estado-confirmada":"estado-registrada"}">${escaparHTML(estado)}</span></td>
-        <td>
-          <div class="promociones-acciones">
-            <button type="button" class="btn-gris" data-promo-accion="editar" data-promo-id="${escaparHTML(promocion.id)}">Editar</button>
-            <button type="button" class="${activa?"btn-rojo":"btn-verde"}" data-promo-accion="estado" data-promo-id="${escaparHTML(promocion.id)}" data-promo-estado="${activa?"Inactiva":"Activa"}">
-              ${activa?"Desactivar":"Activar"}
-            </button>
-            <button type="button" class="btn-rojo" data-promo-accion="eliminar" data-promo-id="${escaparHTML(promocion.id)}">Eliminar</button>
-          </div>
-        </td>
-      </tr>`;
-  });
-
-  html+=`</tbody></table></div>`;
-  contenedor.innerHTML=html;
-
-  contenedor.querySelectorAll("button[data-promo-accion]").forEach(boton=>{
-    boton.addEventListener("click",()=>{
-      const accion=boton.dataset.promoAccion;
-      const id=boton.dataset.promoId;
-
-      if(accion==="editar") {
-        editarPromocionAdmin(id);
-      } else if(accion==="estado") {
-        cambiarEstadoPromocionAdmin(id,boton.dataset.promoEstado);
-      } else if(accion==="eliminar") {
-        eliminarPromocionAdmin(id);
-      }
-    });
-  });
-}
-
-async function cambiarEstadoPromocionAdmin(id,nuevoEstado) {
-  if(promoAdminOcupado)return;
-
-  const promocion=promocionesAdminDatos.find(p=>String(p.id)===String(id));
-  if(!promocion)return;
-
-  const pregunta=nuevoEstado==="Activa"
-    ?"¿Deseas activar la promoción «"+promocion.nombre+"»?"
-    :"¿Deseas desactivar la promoción «"+promocion.nombre+"»?";
-
-  if(!window.confirm(pregunta))return;
-
-  promoAdminOcupado=true;
-
-  try {
-    const resultado=await enviarMensajeAdmin("EL_PERRO_ADMIN_PROMOCION_ESTADO",{
-      token:adminToken,
-      id:id,
-      nuevoEstado:nuevoEstado
-    });
-
-    if(!resultado.correcto) {
-      throw new Error(resultado.error||resultado.mensaje||"No se pudo cambiar el estado.");
-    }
-
-    mostrarMensajePromocionAdmin(resultado.mensaje||"Estado actualizado correctamente.","exito");
-    await cargarPromocionesAdmin();
-
-  } catch(error) {
-    mostrarMensajePromocionAdmin(error.message||"Error al cambiar el estado.","error");
-  } finally {
-    promoAdminOcupado=false;
-  }
-}
-
-async function eliminarPromocionAdmin(id) {
-  if(promoAdminOcupado)return;
-
-  const promocion=promocionesAdminDatos.find(p=>String(p.id)===String(id));
-  if(!promocion)return;
-
-  if(!window.confirm("¿Seguro que deseas eliminar la promoción «"+promocion.nombre+"»? Esta acción la marcará como eliminada."))return;
-
-  promoAdminOcupado=true;
-
-  try {
-    const resultado=await enviarMensajeAdmin("EL_PERRO_ADMIN_PROMOCION_ELIMINAR",{
-      token:adminToken,
-      id:id
-    });
-
-    if(!resultado.correcto) {
-      throw new Error(resultado.error||resultado.mensaje||"No se pudo eliminar la promoción.");
-    }
-
-    if(String(promoAdminIdEdicion)===String(id)) {
-      limpiarFormularioPromocionAdmin();
-    }
-
-    mostrarMensajePromocionAdmin(resultado.mensaje||"Promoción eliminada correctamente.","exito");
-    await cargarPromocionesAdmin();
-
-  } catch(error) {
-    mostrarMensajePromocionAdmin(error.message||"Error al eliminar la promoción.","error");
-  } finally {
-    promoAdminOcupado=false;
-  }
-}
 
 /****************************************************
  * 9. MÓDULOS ADMINISTRATIVOS
@@ -1803,8 +1251,8 @@ function abrirModuloAdmin(modulo) {
     },
     promociones:{
       titulo:"🍗 Promociones",
-      descripcion:"Administra las promociones de El Perro Caliente.",
-      aviso:"Registra, consulta, edita y controla el estado de tus promociones."
+      descripcion:"Administra las promociones activas de El Perro Caliente.",
+      aviso:"Este módulo se conectará en una siguiente etapa."
     },
     eventos:{
       titulo:"🎸 Eventos",
@@ -1832,8 +1280,7 @@ function abrirModuloAdmin(modulo) {
   if(!datos)return;
 
   if((modulo==="usuarios"||modulo==="configuracion")&&!usuarioEsAdministrador(adminUsuarioActual)) {
-    mostrarMensajeAdmin("No tienes permiso para acceder a esta sección.","error");
-    return;
+    mostrarMensajeAdmin("No tienes permiso para acceder a esta sección.","error");return;
   }
 
   document.getElementById("adminMenuPrincipal").style.display="none";
@@ -1843,27 +1290,15 @@ function abrirModuloAdmin(modulo) {
   document.getElementById("adminModuloAviso").textContent=datos.aviso;
 
   const reservas=document.getElementById("adminReservasContenido");
-  const promociones=document.getElementById("adminPromocionesContenido");
   const reportes=document.getElementById("adminReporteContenido");
-
-  reservas.style.display="none";
-  promociones.style.display="none";
+  reservas.style.display=modulo==="reservaciones"?"block":"none";
   reportes.style.display="none";
   reportes.innerHTML="";
 
-  document.getElementById("adminModuloAviso").style.display="block";
-
   if(modulo==="reservaciones") {
-    reservas.style.display="block";
     cerrarFormularioReservaAdmin();
     limpiarMensajeReservaAdmin();
     cargarReservacionesAdmin();
-
-  } else if(modulo==="promociones") {
-    promociones.style.display="block";
-    limpiarFormularioPromocionAdmin();
-    cargarPromocionesAdmin();
-
   } else if(modulo==="reportes") {
     document.getElementById("adminModuloAviso").style.display="none";
     reportes.style.display="block";
@@ -1882,24 +1317,19 @@ function abrirModuloAdmin(modulo) {
           tarjeta, responsables y dinero pendiente de comprobar o entregar.
         </div>
       </div>`;
-
   } else {
     document.getElementById("adminModuloAviso").style.display="block";
   }
 }
-  
+
 function volverInicioAdmin() {
   document.getElementById("adminMenuPrincipal").style.display="block";
   document.getElementById("adminModulo").classList.remove("visible");
   document.getElementById("adminModuloAviso").style.display="block";
-
   document.getElementById("adminReservasContenido").style.display="none";
-  document.getElementById("adminPromocionesContenido").style.display="none";
   document.getElementById("adminReporteContenido").style.display="none";
   document.getElementById("adminReporteContenido").innerHTML="";
-
   cerrarFormularioReservaAdmin();
-  limpiarFormularioPromocionAdmin();
 }
 
 /****************************************************
